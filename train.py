@@ -58,7 +58,7 @@ parser.add_argument('--seed', type=int, default=1234, help='random seed')
 parser.add_argument('--CNN_width', type=int, default=64, help='L2HNet_width_size, default is 64: light mode. Set to 128: normal mode')
 parser.add_argument('--savepath', type=str, default='./results/CP/wv/')
 parser.add_argument('--diffusion_path', type=str, default='./checkpoints/CP_diffusion/all/openai-2025-06-25-22-38-47-113680/model070000.pt')
-parser.add_argument('--time_step', type=int, default=0)
+parser.add_argument('--time_step', type=int, default=400, help='fixed diffusion timestep')
 parser.add_argument('--gpu', type=str, help='Select GPU number to train', default='2')
 
 if __name__ == "__main__":

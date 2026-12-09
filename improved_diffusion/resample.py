@@ -48,8 +48,16 @@ class ScheduleSampler(ABC):
         :return: a tuple (timesteps, weights):
                  - timesteps: a tensor of timestep indices.
                  - weights: a tensor of weights to scale the resulting losses.
+        :param time_step: a fixed zero-based timestep, or None for sampling.
         """
         w = self.weights()
+        if time_step is not None:
+            if not 0 <= time_step < len(w):
+                raise ValueError(f"Expected a timestep in [0, {len(w) - 1}]")
+            indices = th.full((batch_size,), time_step, dtype=th.long, device=device)
+            weights = th.ones((batch_size,), dtype=th.float32, device=device)
+            return indices, weights
+
         p = w / np.sum(w)
         indices_np = np.random.choice(len(p), size=(batch_size,), p=p)
         indices = th.from_numpy(indices_np).long().to(device)
