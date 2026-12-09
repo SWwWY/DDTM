@@ -100,7 +100,7 @@ parser.add_argument('--CNN_width', type=int, default=64, help='L2HNet_width_size
 # parser.add_argument('--save_path', type=str, default="./results/chesapeake", help='save_path')
 parser.add_argument('--save_path', type=str, default='./results/CP/ny/2025-07-07_17-04-48/map')
 parser.add_argument('--model_path', type=str, default="./results/CP/ny/2025-07-07_17-04-48/epoch_97.pth", help='model_path')
-parser.add_argument('--time_step', type=int, default=0)
+parser.add_argument('--time_step', type=int, default=400, help='fixed diffusion timestep')
 parser.add_argument('--gpu', type=str, help='Select GPU number to train', default='0')
 def inference(args, model, test_save_path=None):
     device = args.device
